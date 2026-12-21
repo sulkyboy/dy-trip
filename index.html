@@ -5,28 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="format-detection" content="telephone=no">
-<title>DY 여행일정</title>
+<title>DY 여행일정 · 일정 초대</title>
+<!-- 카카오톡 대화창에 뜨는 링크 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DY 여행일정">
+<meta property="og:title" content="여행 일정에 초대합니다">
+<meta property="og:description" content="눌러서 일정에 참여하세요">
+<meta property="og:image" content="https://sulkyboy.github.io/dy-trip/icon.png">
+<link rel="icon" href="icon.png">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; }
   body { font-family: system-ui, -apple-system, "Noto Sans KR", "Malgun Gothic", sans-serif; color: #14182B; background: #F5F6FA; font-size: 16px; line-height: 1.5; }
   main { max-width: 480px; margin: 0 auto; padding: 28px 20px 40px; }
-  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
   .brand svg { flex-shrink: 0; }
-  h1 { font-size: 22px; margin: 0; }
-  .lead { font-size: 17px; font-weight: 700; margin: 0 0 6px; }
-  .sub { font-size: 14.5px; color: #5B6275; margin: 0 0 18px; }
+  h1 { font-size: 20px; margin: 0; }
+  .lead { font-size: 22px; font-weight: 700; margin: 0 0 8px; line-height: 1.35; }
+  .sub { font-size: 15px; color: #5B6275; margin: 0 0 22px; }
   .card { background: #FFFFFF; border: 1px solid #E3E6EF; border-radius: 16px; padding: 18px; margin-bottom: 14px; }
   h2 { font-size: 17px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
   h2 .n { width: 26px; height: 26px; border-radius: 13px; background: #1E2F6F; color: #FFFFFF; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border-radius: 14px; border: 1px solid #C9CEDC; background: #FFFFFF; color: #14182B; font: inherit; font-weight: 700; text-decoration: none; padding: 10px 14px; cursor: pointer; text-align: center; }
   .btn.pri { background: #1E2F6F; border-color: #1E2F6F; color: #FFFFFF; }
+  .btn.big { min-height: 60px; font-size: 18px; border-radius: 16px; }
   .btn:active { filter: brightness(0.94); }
-  .small { font-size: 13.5px; color: #5B6275; margin: 10px 0 0; }
+  .small { font-size: 13.5px; color: #5B6275; margin: 12px 0 0; }
+  .center { text-align: center; }
   .notice { background: #FFF6DD; border: 1px solid #EADFA8; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; font-size: 15px; }
-  .notice .btn { margin-top: 10px; }
+  .notice .btn { margin-top: 12px; }
   .notice.bad { background: #FDECEA; border-color: #E8B4B0; }
-  ol { margin: 10px 0 0; padding-left: 20px; font-size: 14px; color: #3D4560; }
+  ol { margin: 12px 0 0; padding-left: 20px; font-size: 14px; color: #3D4560; }
   ol li { margin-bottom: 4px; }
   details { margin-top: 12px; font-size: 14px; }
   summary { color: #1E2F6F; font-weight: 700; cursor: pointer; padding: 6px 0; }
@@ -34,57 +43,66 @@
   .code code { flex: 1; min-width: 0; font-family: ui-monospace, monospace; font-size: 13px; background: #F5F6FA; border: 1px solid #E3E6EF; border-radius: 10px; padding: 10px; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
   .code .btn { width: auto; min-height: 44px; padding: 6px 14px; font-size: 14px; flex-shrink: 0; }
   [hidden] { display: none !important; }
-  footer { text-align: center; font-size: 12.5px; color: #5B6275; margin-top: 22px; }
 </style>
 </head>
 <body>
 <main>
   <div class="brand">
-    <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1E2F6F"/><path d="M24 38s-9-8.4-9-15a9 9 0 1 1 18 0c0 6.600-9 15-9 15z" fill="#FFFFFF"/><circle cx="24" cy="22.500" r="3.400" fill="#1E2F6F"/></svg>
+    <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1E2F6F"/><path d="M24 38s-9-8.4-9-15a9 9 0 1 1 18 0c0 6.6-9 15-9 15z" fill="#FFFFFF"/><circle cx="24" cy="22.5" r="3.4" fill="#1E2F6F"/></svg>
     <h1>DY 여행일정</h1>
   </div>
 
-  <p class="lead" id="lead">여행 일정을 함께 짜는 앱</p>
-  <p class="sub" id="sub">가고 싶은 곳을 지도에서 찾아 일정에 넣고, 일행과 같이 고칠 수 있어요.</p>
-
-  <div class="notice" id="n-kakao" hidden>
-    카카오톡 안에서는 설치 파일을 받기 어려워요. 아래 버튼으로 인터넷 브라우저에서 열어 주세요.
-    <button class="btn pri" id="b-ext" type="button">다른 브라우저로 열기</button>
-  </div>
   <div class="notice bad" id="n-other" hidden>이 앱은 안드로이드 폰(갤럭시 등)에서만 쓸 수 있어요. 안드로이드 폰에서 이 링크를 다시 열어 주세요.</div>
-  <div class="notice" id="n-need" hidden>앱이 아직 설치되지 않은 것 같아요. 먼저 아래 1번에서 앱을 설치한 뒤, 2번을 다시 눌러 주세요.</div>
 
-  <section class="card" id="s-install">
-    <h2><span class="n" id="n1">1</span><span id="t-install">앱 설치</span></h2>
-    <a class="btn" id="b-apk" href="trip-planner.apk">앱 설치 파일 받기</a>
-    <p class="small" id="ver">버전 확인 중…</p>
-    <ol>
-      <li>받은 파일을 열고 <b>설치</b>를 누릅니다.</li>
-      <li>"출처를 알 수 없는 앱" 안내가 나오면 <b>설정</b>을 눌러 <b>이 출처 허용</b>을 켠 뒤 뒤로 돌아와 설치합니다.</li>
-      <li>이미 설치한 분은 이 단계를 건너뛰세요.</li>
-    </ol>
-    <details>
-      <summary>설치가 안 될 때</summary>
-      <ol>
-        <li>받은 파일은 <b>내 파일 → 다운로드</b>에 있습니다.</li>
-        <li>"Play 프로텍트" 안내가 나오면 <b>세부정보 더보기 → 무시하고 설치</b>를 누릅니다. 스토어에 올리지 않은 개인용 앱이라 나오는 안내입니다.</li>
-        <li>안드로이드 10 이상에서 설치할 수 있습니다.</li>
-      </ol>
-    </details>
+  <!-- ① 초대 링크를 처음 열었을 때: 참여할지만 묻는다 -->
+  <section id="v-invite" hidden>
+    <p class="lead">여행 일정에<br>초대받았어요</p>
+    <p class="sub">참여하면 일행과 같은 일정을 보고 함께 고칠 수 있어요.</p>
+    <a class="btn pri big" id="b-join" href="#">일정 참여하기</a>
+    <p class="small center">앱이 없으면 설치를 도와드려요</p>
   </section>
 
-  <section class="card" id="s-join" hidden>
-    <h2><span class="n">2</span>일정 참여</h2>
-    <a class="btn pri" id="b-join" href="#">앱에서 일정 참여하기</a>
-    <p class="small">앱이 열리면 이름을 적고 참여를 요청하세요. 여행을 만든 분이 수락하면 일정이 보입니다.</p>
-    <details>
-      <summary>버튼을 눌러도 앱이 안 열릴 때</summary>
-      <p class="small">앱을 직접 열고 첫 화면의 <b>초대받은 일정 참여</b>를 누른 뒤, 아래 초대 코드를 붙여 넣으세요.</p>
-      <div class="code"><code id="code"></code><button class="btn" id="b-copy" type="button">복사</button></div>
-    </details>
-  </section>
+  <!-- ② 참여를 눌렀는데 앱이 없을 때(또는 초대 없이 이 페이지를 열었을 때): 설치를 돕는다 -->
+  <section id="v-install" hidden>
+    <p class="lead" id="i-lead">앱을 먼저 설치해 주세요</p>
+    <p class="sub" id="i-sub">DY 여행일정 앱이 아직 없어요. 설치한 뒤 이어서 참여할 수 있어요.</p>
 
-  <footer>개인용 앱입니다 · 문의는 초대한 분에게</footer>
+    <div class="notice" id="n-kakao" hidden>
+      카카오톡 안에서는 설치가 잘 되지 않아요. 인터넷 브라우저에서 이어서 진행해 주세요.
+      <button class="btn pri" id="b-ext" type="button">인터넷 브라우저에서 계속하기</button>
+    </div>
+
+    <div id="steps">
+      <div class="card">
+        <h2><span class="n" id="n1">1</span>앱 설치</h2>
+        <a class="btn pri" id="b-apk" href="trip-planner.apk">앱 설치 파일 받기</a>
+        <p class="small" id="ver">버전 확인 중…</p>
+        <ol>
+          <li>받은 파일을 열고 <b>설치</b>를 누릅니다.</li>
+          <li>"출처를 알 수 없는 앱" 안내가 나오면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 설치합니다.</li>
+        </ol>
+        <details>
+          <summary>설치가 안 될 때</summary>
+          <ol>
+            <li>받은 파일은 <b>내 파일 → 다운로드</b>에 있습니다.</li>
+            <li>"Play 프로텍트" 안내가 나오면 <b>세부정보 더보기 → 무시하고 설치</b>를 누릅니다. 스토어에 올리지 않은 개인용 앱이라 나오는 안내입니다.</li>
+            <li>안드로이드 10 이상에서 설치할 수 있습니다.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="card" id="c-join" hidden>
+        <h2><span class="n">2</span>설치가 끝나면</h2>
+        <a class="btn pri" id="b-join2" href="#">일정 참여하기</a>
+        <p class="small">이 화면으로 돌아와 눌러 주세요. 카카오톡에서 받은 초대 링크를 다시 눌러도 됩니다.</p>
+        <details>
+          <summary>눌러도 앱이 안 열릴 때</summary>
+          <p class="small">앱을 직접 열고 첫 화면의 <b>초대로 참여</b>를 누른 뒤, 아래 초대 코드를 붙여 넣으세요.</p>
+          <div class="code"><code id="code"></code><button class="btn" id="b-copy" type="button">복사</button></div>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
 <script>
 (function () {
@@ -95,34 +113,47 @@
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua), inKakao = /KAKAOTALK/i.test(ua);
   var here = location.origin + location.pathname;
+  var needUrl = here + (k ? '?k=' + k + '&need=app' : '');
+
+  function showInstall() {
+    $('v-invite').hidden = true;
+    $('v-install').hidden = false;
+    if (k) $('c-join').hidden = false;
+    else { $('n1').hidden = true; $('i-lead').textContent = '여행 일정을 함께 짜는 앱'; $('i-sub').textContent = '가고 싶은 곳을 지도에서 찾아 일정에 넣고, 일행과 같이 고칠 수 있어요.'; }
+    if (inKakao) { $('n-kakao').hidden = false; $('steps').hidden = true; }      // 카카오톡 안에서는 짧게: 브라우저로 넘어가는 버튼만
+    try { if (k && qs.get('need') !== 'app') history.replaceState(null, '', needUrl); } catch (e) { }
+  }
+
+  if (!isAndroid) {
+    $('n-other').hidden = false;
+  } else if (k && qs.get('need') !== 'app') {
+    $('v-invite').hidden = false;
+  } else {
+    showInstall();
+  }
 
   if (k) {
-    $('lead').textContent = '여행 일정에 초대받았어요';
-    $('sub').textContent = '아래 순서대로 하면 초대받은 일정에 함께할 수 있어요.';
-    $('s-join').hidden = false;
+    // 앱이 있으면 앱이 열리고, 없으면 브라우저가 이 페이지의 설치 안내(need=app)로 돌아온다
+    var intent = 'intent://join?k=' + k + '#Intent;scheme=dytrip;package=kr.trip.planner;S.browser_fallback_url=' + encodeURIComponent(needUrl) + ';end';
+    var timer = 0;
+    var cancel = function () { clearTimeout(timer); timer = 0; };
+    var onJoin = function () {
+      // 눌렀는데 아무 일도 없으면(앱도 안 열리고 페이지도 그대로면) 여기서 설치 안내로 바꾼다
+      cancel();
+      timer = setTimeout(function () { if (!document.hidden) showInstall(); }, 2500);
+    };
+    document.addEventListener('visibilitychange', function () { if (document.hidden) cancel(); });
+    window.addEventListener('pagehide', cancel);
+    $('b-join').href = intent; $('b-join2').href = intent;
+    $('b-join').addEventListener('click', onJoin);
     $('code').textContent = k;
-    // 앱이 있으면 앱이 열리고, 없으면 이 페이지로 돌아와 설치 안내를 보여 준다
-    var fallback = here + '?k=' + k + '&need=app';
-    $('b-join').href = 'intent://join?k=' + k + '#Intent;scheme=dytrip;package=kr.trip.planner;S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
     $('b-copy').addEventListener('click', function () {
       var done = function () { $('b-copy').textContent = '복사됨'; setTimeout(function () { $('b-copy').textContent = '복사'; }, 1800); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k).then(done, function () { });
       else { var r = document.createRange(); r.selectNodeContents($('code')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (e) { } }
     });
-    if (qs.get('need') === 'app') { $('n-need').hidden = false; }
-  } else {
-    $('n1').hidden = true;
   }
-
-  if (!isAndroid) {
-    $('n-other').hidden = false;
-    $('s-join').hidden = true;
-  } else if (inKakao) {
-    $('n-kakao').hidden = false;
-    $('b-ext').addEventListener('click', function () {
-      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here + (k ? '?k=' + k : ''));
-    });
-  }
+  $('b-ext').addEventListener('click', function () { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(needUrl); });
 
   fetch('version.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (v) {
     var name = String(v.versionName || '').replace(/[^0-9.]/g, '');
