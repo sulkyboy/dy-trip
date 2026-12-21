@@ -35,6 +35,9 @@
   .notice { background: #FFF6DD; border: 1px solid #EADFA8; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; font-size: 15px; }
   .notice .btn { margin-top: 12px; }
   .notice.bad { background: #FDECEA; border-color: #E8B4B0; }
+  .pre { background: #F5F6FA; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; color: #3D4560; }
+  .pre b { display: block; color: #14182B; margin-bottom: 4px; }
+  .pre .path { display: block; font-weight: 700; color: #1E2F6F; margin-bottom: 2px; }
   ol { margin: 12px 0 0; padding-left: 20px; font-size: 14px; color: #3D4560; }
   ol li { margin-bottom: 4px; }
   details { margin-top: 12px; font-size: 14px; }
@@ -75,15 +78,22 @@
     <div id="steps">
       <div class="card">
         <h2><span class="n" id="n1">1</span>앱 설치</h2>
+        <div class="pre">
+          <b>갤럭시 폰은 먼저 이것부터</b>
+          <span class="path">설정 → 보안 및 개인정보 보호 → 보안 위험 자동 차단</span>
+          을 꺼 주세요. 켜져 있으면 설치가 막힙니다.
+        </div>
         <a class="btn pri" id="b-apk" href="trip-planner.apk">앱 설치 파일 받기</a>
         <p class="small" id="ver">버전 확인 중…</p>
         <ol>
           <li>받은 파일을 열고 <b>설치</b>를 누릅니다.</li>
           <li>"출처를 알 수 없는 앱" 안내가 나오면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 설치합니다.</li>
+          <li>설치가 끝나면 <b>보안 위험 자동 차단</b>은 다시 켜도 됩니다. 앱은 그대로 쓸 수 있고, 나중에 새 버전을 설치할 때만 다시 끄면 됩니다.</li>
         </ol>
         <details>
           <summary>설치가 안 될 때</summary>
           <ol>
+            <li>"출처를 알 수 없는 앱 설치"를 켤 수 없게 회색으로 보이면 <b>보안 위험 자동 차단</b>이 켜져 있는 것입니다. 위의 설정에서 끄고 다시 해 보세요.</li>
             <li>받은 파일은 <b>내 파일 → 다운로드</b>에 있습니다.</li>
             <li>"Play 프로텍트" 안내가 나오면 <b>세부정보 더보기 → 무시하고 설치</b>를 누릅니다. 스토어에 올리지 않은 개인용 앱이라 나오는 안내입니다.</li>
             <li>안드로이드 10 이상에서 설치할 수 있습니다.</li>
